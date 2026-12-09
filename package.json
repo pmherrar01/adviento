@@ -1,0 +1,8 @@
+{
+  "name": "adviento",
+  "private": true,
+  "type": "module",
+  "description": "Calendario de adviento 3D. Solo hace falta compilar si cambias algo de src/mundo.",
+  "scripts": { "construir": "node construir.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0", "three": "^0.170.0" }
+}

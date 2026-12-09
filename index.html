@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="Un calendario de adviento hecho con cariño.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Calendario de adviento</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-600-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jost-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/mundo.js">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- El pueblo en 3D -->
+  <canvas id="mundo" aria-hidden="true"></canvas>
+  <!-- Mide el recorrido: al deslizar, la cámara avanza por el camino -->
+  <div id="recorrido" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="titulo-hud">
+      <p class="t-sobre">Adviento <span id="anio"></span></p>
+      <h1 id="titulo">El pueblo</h1>
+      <p class="t-cuenta" id="cuenta" aria-live="off"></p>
+    </header>
+
+    <button class="btn-sonido" id="btn-sonido" type="button" aria-label="Activar sonido y música" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="s-cuerpo" d="M4 9.5v5h3.4L12 18.5v-13L7.4 9.5z"/><path class="s-on" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.6 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="s-off" d="M15.5 9.5l5 5m0-5l-5 5"/></svg>
+    </button>
+
+    <!-- Marcadores sobre las casas (se colocan desde el motor 3D) -->
+    <div class="marcas" id="marcas"></div>
+
+    <!-- Línea del tiempo -->
+    <nav class="riel" id="riel" aria-label="Los 24 días"></nav>
+
+    <p class="pista" id="pista">Desliza para recorrer el camino</p>
+    <button class="ir-hoy" id="ir-hoy" type="button" hidden>Volver a hoy</button>
+
+    <!-- Mando inferior: casa anterior / actual / siguiente -->
+    <div class="mando" id="mando">
+      <button class="m-flecha" id="m-ant" type="button" aria-label="Día anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></button>
+      <button class="m-centro" id="m-centro" type="button">
+        <span class="m-dia" id="m-dia">1</span>
+        <span class="m-info"><b id="m-fecha">01/12/2026</b><small id="m-estado"></small></span>
+      </button>
+      <button class="m-flecha" id="m-sig" type="button" aria-label="Día siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></button>
+    </div>
+
+    <!-- Alternativa si el dispositivo no puede dibujar en 3D -->
+    <main class="rejilla" id="rejilla" hidden aria-label="Las 24 puertas"></main>
+    <footer class="pie" id="pie"></footer>
+  </div>
+
+  <!-- Tarjeta de cada día -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitulo">
+    <div class="velo"></div>
+    <article class="tarjeta" tabindex="-1">
+      <button class="cerrar" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11m0-11l-11 11"/></svg></button>
+      <header class="mcab">
+        <p class="dia-etq"></p>
+        <h2 class="mtitulo" id="mtitulo"></h2>
+        <div class="adorno" aria-hidden="true"><i></i><b></b><i></i></div>
+      </header>
+      <div class="cuerpo"></div>
+    </article>
+  </div>
+
+  <!-- Bienvenida -->
+  <div class="intro" id="intro" hidden>
+    <div class="intro-in">
+      <div class="intro-marca" aria-hidden="true"></div>
+      <div id="intro-texto"></div>
+      <div class="intro-acciones" id="intro-acciones"></div>
+    </div>
+    <p class="intro-saltar" id="intro-saltar">Toca para continuar</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#050816;color:#fff;text-align:center;padding:2rem;z-index:999">Este calendario necesita JavaScript activado.</p></noscript>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
